@@ -109,7 +109,7 @@ export default function ProductCarousel() {
           {displayProducts.map((product) => (
             <div 
               key={product.id} 
-              className="w-[280px] sm:w-[320px] shrink-0"
+              className="w-[78vw] max-w-[300px] sm:w-[320px] sm:max-w-none shrink-0"
             >
               <ProductCard product={product} />
             </div>

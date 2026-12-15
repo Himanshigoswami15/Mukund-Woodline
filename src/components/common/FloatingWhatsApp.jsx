@@ -15,10 +15,10 @@ export default function FloatingWhatsApp() {
   };
 
   return (
-    <div className="fixed bottom-6 left-6 z-40">
+    <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 max-w-[calc(100vw-2rem)]">
       {/* Concierge Chat Popup */}
       {isOpen && (
-        <div className="mb-3 w-80 bg-white rounded-2xl shadow-2xl border border-[#E6DFD5] overflow-hidden animate-fade-in">
+        <div className="mb-3 w-[calc(100vw-2rem)] max-w-80 bg-white rounded-2xl shadow-2xl border border-[#E6DFD5] overflow-hidden animate-fade-in">
           {/* Header */}
           <div className="bg-[#2E5C38] text-white p-4 flex items-center justify-between">
             <div className="flex items-center gap-2.5">

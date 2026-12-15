@@ -14,12 +14,12 @@ export default function PromotionalBanner({ bannerIndex = 0 }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
             
             {/* Left Content Column */}
-            <div className="lg:col-span-7 p-8 sm:p-12 lg:p-16 z-10">
+            <div className="lg:col-span-7 p-6 sm:p-12 lg:p-16 z-10">
               <span className="text-[11px] font-medium tracking-[0.22em] uppercase text-[#CBB093] block mb-3">
                 {banner.tag}
               </span>
 
-              <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal sm:font-medium tracking-tight text-white leading-tight">
+              <h3 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-normal sm:font-medium tracking-tight text-white leading-tight">
                 {banner.title}
               </h3>
 
@@ -43,7 +43,7 @@ export default function PromotionalBanner({ bannerIndex = 0 }) {
             </div>
 
             {/* Right Image Column */}
-            <div className="lg:col-span-5 relative h-64 sm:h-80 lg:h-full min-h-[340px] overflow-hidden">
+            <div className="lg:col-span-5 relative h-56 sm:h-72 lg:h-full lg:min-h-[340px] overflow-hidden">
               <img 
                 src={banner.image} 
                 alt={banner.title} 

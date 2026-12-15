@@ -139,12 +139,12 @@ export default function AdminDashboardPage() {
       {/* Neon Lakebase Postgres Cloud Status Banner */}
       <div className="bg-gradient-to-r from-[#2B1B12] via-[#3B2213] to-[#5B3826] text-[#FAF7F2] rounded-2xl p-4 sm:p-5 shadow-sm border border-[#5B3826]/30">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+          <div className="flex items-start sm:items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 border border-white/10">
               <Database className="w-5 h-5 text-[#E9DDCD]" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-sm text-white">Neon Lakebase Postgres</span>
                 <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
                   neonStatus?.connected ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
@@ -156,14 +156,14 @@ export default function AdminDashboardPage() {
                   branch: {neonStatus?.branch || 'production'}
                 </span>
               </div>
-              <p className="text-xs text-[#E9DDCD]/80 mt-0.5">
+              <p className="text-xs text-[#E9DDCD]/80 mt-0.5 break-words">
                 Database: <span className="font-mono text-white">{neonStatus?.database || 'neondb'}</span> • Driver: <span className="text-white font-mono">@neondatabase/serverless</span> • Latency: <span className="text-white font-mono">{neonStatus?.latencyMs || '~120'}ms</span>
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 text-xs">
-            <div className="flex items-center gap-3 border-l md:border-l-0 lg:border-l border-white/15 pl-3">
+          <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 border-t md:border-t-0 md:border-l border-white/15 pt-3 md:pt-0 md:pl-4 w-full sm:w-auto">
               <div>
                 <span className="text-[10px] uppercase text-[#E9DDCD]/70 block">Cloud Products</span>
                 <span className="font-bold text-white text-sm">{neonStatus?.stats?.products || 12} rows</span>

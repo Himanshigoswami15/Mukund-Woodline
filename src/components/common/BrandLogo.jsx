@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 /**
  * BrandLogo: Official MW tree monogram (borderless, seamless transparent background)
- * + "MUKUND WOODLINE" wordmark image beside it.
+ * + "MUKUND WOODLINE" wordmark image beside it, responsive across mobile, tablet & desktop.
  */
 export default function BrandLogo({
   size = 'md',       // 'xs', 'sm', 'md', 'lg', 'xl'
@@ -11,33 +11,46 @@ export default function BrandLogo({
   asLink = true,
   className = ''
 }) {
-  const sizeMap = {
-    xs: { monogram: 36, wordmark: 26, gap: 6 },
-    sm: { monogram: 44, wordmark: 32, gap: 8 },
-    md: { monogram: 56, wordmark: 40, gap: 10 },
-    lg: { monogram: 72, wordmark: 52, gap: 14 },
-    xl: { monogram: 92, wordmark: 66, gap: 18 },
+  const sizeClassMap = {
+    xs: {
+      monogram: 'h-7 sm:h-9 w-auto',
+      wordmark: 'h-5 sm:h-6.5 w-auto',
+      gap: 'gap-1.5',
+    },
+    sm: {
+      monogram: 'h-8 sm:h-11 w-auto',
+      wordmark: 'h-6 sm:h-8 w-auto',
+      gap: 'gap-1.5 sm:gap-2',
+    },
+    md: {
+      monogram: 'h-7 min-[375px]:h-8.5 sm:h-11 lg:h-13 w-auto',
+      wordmark: 'h-5 min-[375px]:h-6 sm:h-8.5 lg:h-10 w-auto',
+      gap: 'gap-1.5 sm:gap-2.5',
+    },
+    lg: {
+      monogram: 'h-12 sm:h-16 lg:h-[72px] w-auto',
+      wordmark: 'h-9 sm:h-12 lg:h-[52px] w-auto',
+      gap: 'gap-2.5 sm:gap-3.5',
+    },
+    xl: {
+      monogram: 'h-16 sm:h-20 lg:h-[92px] w-auto',
+      wordmark: 'h-11 sm:h-14 lg:h-[66px] w-auto',
+      gap: 'gap-3 sm:gap-4',
+    },
   };
 
-  const s = sizeMap[size] || sizeMap.md;
+  const s = sizeClassMap[size] || sizeClassMap.md;
   const isDark = variant === 'dark';
 
   const content = (
-    <div
-      className={`inline-flex items-center group select-none ${className}`}
-      style={{ gap: s.gap }}
-    >
+    <div className={`inline-flex items-center group select-none min-w-0 ${s.gap} ${className}`}>
       {/* MW tree monogram — borderless, blends into background */}
       <img
         src="/logo-monogram.png"
         alt="MW Monogram"
         draggable={false}
         loading="eager"
-        className="object-contain shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
-        style={{
-          height: s.monogram,
-          width: 'auto',
-        }}
+        className={`object-contain shrink-0 transition-transform duration-300 group-hover:scale-[1.03] ${s.monogram}`}
       />
 
       {/* MUKUND WOODLINE wordmark image */}
@@ -46,18 +59,14 @@ export default function BrandLogo({
         alt="Mukund Woodline — Strength in Every Grain"
         draggable={false}
         loading="eager"
-        className="object-contain shrink-0"
-        style={{
-          height: s.wordmark,
-          width: 'auto',
-        }}
+        className={`object-contain shrink min-w-0 ${s.wordmark}`}
       />
     </div>
   );
 
   if (asLink) {
     return (
-      <Link to="/" className="inline-block shrink-0" aria-label="Mukund Woodline Home">
+      <Link to="/" className="inline-flex items-center min-w-0 max-w-full shrink" aria-label="Mukund Woodline Home">
         {content}
       </Link>
     );

@@ -106,7 +106,7 @@ export default function CheckoutPage() {
       <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 pt-8">
         
         {/* Header */}
-        <div className="flex items-center justify-between pb-6 border-b border-[#E6DFD5]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-[#E6DFD5]">
           <div>
             <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E1E1E]">
               Checkout & Delivery Information

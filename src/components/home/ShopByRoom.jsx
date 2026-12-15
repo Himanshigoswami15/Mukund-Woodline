@@ -29,7 +29,7 @@ export default function ShopByRoom() {
           {/* Room 1: Living Room (Spans 3 cols on lg) */}
           <Link
             to={`/room/${ROOMS[0].slug}`}
-            className="lg:col-span-3 group relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 h-[380px] flex flex-col justify-end p-6 sm:p-8"
+            className="lg:col-span-3 group relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 h-[280px] sm:h-[340px] lg:h-[380px] flex flex-col justify-end p-5 sm:p-8"
           >
             <img 
               src={ROOMS[0].image} 
@@ -58,7 +58,7 @@ export default function ShopByRoom() {
           {/* Room 2: Bedroom (Spans 3 cols on lg) */}
           <Link
             to={`/room/${ROOMS[1].slug}`}
-            className="lg:col-span-3 group relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 h-[380px] flex flex-col justify-end p-6 sm:p-8"
+            className="lg:col-span-3 group relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 h-[280px] sm:h-[340px] lg:h-[380px] flex flex-col justify-end p-5 sm:p-8"
           >
             <img 
               src={ROOMS[1].image} 
@@ -89,7 +89,7 @@ export default function ShopByRoom() {
             <Link
               key={room.id}
               to={`/room/${room.slug}`}
-              className="lg:col-span-2 group relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 h-[280px] flex flex-col justify-end p-6"
+              className="lg:col-span-2 group relative rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 h-[240px] sm:h-[260px] lg:h-[280px] flex flex-col justify-end p-5 sm:p-6"
             >
               <img 
                 src={room.image} 

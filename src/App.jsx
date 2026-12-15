@@ -53,7 +53,7 @@ function ScrollToTop() {
 // Layout for Public Customer Storefront
 function StoreLayout() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#1E1E1E] selection:bg-[#B4845C] selection:text-white font-sans">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#FAF7F2] text-[#1E1E1E] selection:bg-[#B4845C] selection:text-white font-sans">
       <Header />
       <div className="flex-1">
         <Outlet />

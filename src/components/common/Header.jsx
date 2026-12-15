@@ -96,11 +96,11 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF7F2] border-b border-[#E6DFD5] shadow-xs">
+    <header className="sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-[#FAF7F2] border-b border-[#E6DFD5] shadow-xs">
       {/* 1. Top Announcement Bar */}
-      <div className="bg-[#3B2213] text-[#FAF7F2] text-xs py-2 px-4 transition-all">
-        <div className="w-full px-2 sm:px-6 lg:px-10 xl:px-12 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-center sm:text-left">
+      <div className="bg-[#3B2213] text-[#FAF7F2] text-xs py-2 px-3 sm:px-4 transition-all">
+        <div className="w-full px-1 sm:px-6 lg:px-10 xl:px-12 flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2 text-center sm:text-left">
             <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold tracking-wider uppercase bg-[#B4845C] text-white">
               FESTIVE SALE
             </span>
@@ -165,20 +165,22 @@ export default function Header() {
       </div>
 
       {/* 2. Main Header Bar */}
-      <div className="w-full bg-[#161413] text-[#FAF7F2] px-4 sm:px-8 lg:px-12 xl:px-16 py-3.5 border-b border-[#2D2622]">
-        <div className="flex items-center justify-between gap-4">
+      <div className="w-full max-w-full bg-[#161413] text-[#FAF7F2] px-3 sm:px-8 lg:px-12 xl:px-16 py-2.5 sm:py-3.5 border-b border-[#2D2622]">
+        <div className="flex items-center justify-between gap-1.5 sm:gap-4 min-w-0">
           
-          {/* Mobile hamburger menu */}
-          <button 
-            onClick={() => setIsMobileMenuOpen(true)}
-            className="lg:hidden p-2 text-[#FAF7F2] hover:bg-white/10 rounded-lg transition-colors"
-            aria-label="Open navigation menu"
-          >
-            <Menu className="w-6 h-6" />
-          </button>
+          {/* Mobile hamburger menu + Logo group */}
+          <div className="flex items-center gap-1 sm:gap-3 min-w-0 flex-1 md:flex-initial">
+            <button 
+              onClick={() => setIsMobileMenuOpen(true)}
+              className="lg:hidden p-1.5 sm:p-2 text-[#FAF7F2] hover:bg-white/10 rounded-lg transition-colors shrink-0"
+              aria-label="Open navigation menu"
+            >
+              <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
+            </button>
 
-          {/* Brand Logo & Wordmark */}
-          <BrandLogo size="md" variant="dark" />
+            {/* Brand Logo & Wordmark */}
+            <BrandLogo size="md" variant="dark" />
+          </div>
 
           {/* Large Search Bar */}
           <div ref={searchRef} className="relative flex-1 max-w-xl mx-4 hidden md:block">
@@ -260,7 +262,7 @@ export default function Header() {
           </div>
 
           {/* Action Icons: Account, Wishlist, Cart */}
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
             
             {/* Account / Profile Button */}
             <button
@@ -271,11 +273,11 @@ export default function Header() {
                   setIsAuthModalOpen(true);
                 }
               }}
-              className="flex items-center gap-2 p-2 hover:bg-white/10 rounded-lg text-[#FAF7F2] transition-colors"
+              className="flex items-center gap-2 p-1.5 sm:p-2 hover:bg-white/10 rounded-lg text-[#FAF7F2] transition-colors"
               title={user?.isLoggedIn ? `Logged in as ${user.name}` : "Sign In / Register"}
             >
-              <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[#E6DFD5]">
-                <User className="w-4 h-4" />
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 flex items-center justify-center text-[#E6DFD5]">
+                <User className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
               <div className="hidden xl:flex flex-col text-left">
                 <span className="text-[10px] uppercase tracking-wider text-[#CBB093] font-medium">Account</span>
@@ -288,14 +290,14 @@ export default function Header() {
             {/* Wishlist Button */}
             <Link
               to="/wishlist"
-              className="relative p-2 hover:bg-white/10 rounded-lg text-[#FAF7F2] transition-colors"
+              className="relative p-1.5 sm:p-2 hover:bg-white/10 rounded-lg text-[#FAF7F2] transition-colors"
               title="View Wishlist"
             >
-              <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[#E6DFD5]">
-                <Heart className="w-4 h-4" />
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 flex items-center justify-center text-[#E6DFD5]">
+                <Heart className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
               {wishlistCount > 0 && (
-                <span className="absolute top-1 right-1 w-4 h-4 bg-[#C85A32] text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-xs">
+                <span className="absolute top-0.5 right-0.5 sm:top-1 sm:right-1 w-4 h-4 bg-[#C85A32] text-white text-[9px] sm:text-[10px] font-bold rounded-full flex items-center justify-center shadow-xs">
                   {wishlistCount}
                 </span>
               )}
@@ -304,14 +306,14 @@ export default function Header() {
             {/* Shopping Cart Button */}
             <Link
               to="/cart"
-              className="relative flex items-center gap-2 p-2 hover:bg-white/10 rounded-lg text-[#FAF7F2] transition-colors group"
+              className="relative flex items-center gap-2 p-1.5 sm:p-2 hover:bg-white/10 rounded-lg text-[#FAF7F2] transition-colors group"
               title="Shopping Cart"
             >
-              <div className="w-8 h-8 rounded-full bg-[#B4845C] flex items-center justify-center text-white group-hover:bg-[#8C5835] transition-colors shadow-xs">
-                <ShoppingBag className="w-4 h-4 text-[#FAF7F2]" />
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#B4845C] flex items-center justify-center text-white group-hover:bg-[#8C5835] transition-colors shadow-xs">
+                <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FAF7F2]" />
               </div>
               {cartCount > 0 && (
-                <span className="absolute top-1 left-7 w-4.5 h-4.5 bg-[#C85A32] text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-xs">
+                <span className="absolute top-0.5 left-5.5 sm:top-1 sm:left-7 w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#C85A32] text-white text-[9px] sm:text-[10px] font-bold rounded-full flex items-center justify-center shadow-xs">
                   {cartCount}
                 </span>
               )}

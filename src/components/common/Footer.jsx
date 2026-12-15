@@ -36,7 +36,7 @@ export default function Footer() {
     <footer className="bg-[#23140A] text-[#FAF7F2] border-t border-[#3B2213] relative overflow-hidden">
       {/* 1. Value Proposition Pillars Bar */}
       <div className="border-b border-white/10 py-8 bg-[#3B2213]/40">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-lg bg-[#FAF7F2]/10 border border-[#B4845C]/30 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5 text-[#B4845C]" />
@@ -91,23 +91,23 @@ export default function Footer() {
               “Wood that lives with you. Quality that lasts for generations.”
             </p>
 
-            <p className="text-xs text-[#E6DFD5]/80 leading-relaxed pr-6">
+            <p className="text-xs text-[#E6DFD5]/80 leading-relaxed pr-0 sm:pr-6">
               Mukund Woodline is an authentic Indian solid wood furniture atelier. We design heirloom-grade solid Sheesham, Teak, and Mango wood furniture engineered to bring architectural warmth into contemporary living spaces.
             </p>
 
             {/* Official 3 Badges */}
-            <div className="grid grid-cols-3 gap-2 py-2 border-y border-white/10 text-center">
-              <div className="p-2 rounded bg-white/5 border border-white/10">
-                <span className="block text-[10px] font-bold text-[#E9DDCD] tracking-wider uppercase">Premium Quality</span>
-                <span className="text-[9px] text-[#E6DFD5]/70">Solid Wood</span>
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2 py-2 border-y border-white/10 text-center">
+              <div className="p-1.5 sm:p-2 rounded bg-white/5 border border-white/10">
+                <span className="block text-[9px] sm:text-[10px] font-bold text-[#E9DDCD] tracking-wider uppercase">Premium Quality</span>
+                <span className="text-[8.5px] sm:text-[9px] text-[#E6DFD5]/70">Solid Wood</span>
               </div>
-              <div className="p-2 rounded bg-white/5 border border-white/10">
-                <span className="block text-[10px] font-bold text-[#E9DDCD] tracking-wider uppercase">Sustainable</span>
-                <span className="text-[9px] text-[#E6DFD5]/70">& Responsible</span>
+              <div className="p-1.5 sm:p-2 rounded bg-white/5 border border-white/10">
+                <span className="block text-[9px] sm:text-[10px] font-bold text-[#E9DDCD] tracking-wider uppercase">Sustainable</span>
+                <span className="text-[8.5px] sm:text-[9px] text-[#E6DFD5]/70">& Responsible</span>
               </div>
-              <div className="p-2 rounded bg-white/5 border border-white/10">
-                <span className="block text-[10px] font-bold text-[#E9DDCD] tracking-wider uppercase">Built On</span>
-                <span className="text-[9px] text-[#E6DFD5]/70">Generations of Trust</span>
+              <div className="p-1.5 sm:p-2 rounded bg-white/5 border border-white/10">
+                <span className="block text-[9px] sm:text-[10px] font-bold text-[#E9DDCD] tracking-wider uppercase">Built On</span>
+                <span className="text-[8.5px] sm:text-[9px] text-[#E6DFD5]/70">Generations of Trust</span>
               </div>
             </div>
 

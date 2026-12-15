@@ -23,15 +23,15 @@ export default function HeroSection() {
               className="w-full h-full object-cover object-center scale-102 filter brightness-[0.78]"
             />
             {/* Multi-stage luxury gradient for crisp editorial typography legibility */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#23140A]/95 via-[#3B2213]/75 to-transparent sm:w-3/4" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#23140A]/92 via-[#3B2213]/75 to-[#23140A]/35 sm:to-transparent sm:w-3/4" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#23140A]/85 via-transparent to-transparent sm:hidden" />
           </div>
 
           {/* Hero Content */}
-          <div className="relative z-10 p-6 sm:p-12 lg:p-16 max-w-2xl text-white">
+          <div className="relative z-10 p-5 sm:p-12 lg:p-16 max-w-2xl text-white">
             
             {/* Main Headline */}
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.85rem] font-normal sm:font-medium tracking-tight text-white leading-[1.12]">
+            <h1 className="font-serif text-[1.75rem] sm:text-5xl lg:text-[3.85rem] font-normal sm:font-medium tracking-tight text-white leading-[1.15] sm:leading-[1.12]">
               Furniture That Makes Your House Feel Like Home.
             </h1>
 
@@ -59,7 +59,7 @@ export default function HeroSection() {
             </div>
 
             {/* Craftsmanship Guarantees bar */}
-            <div className="mt-12 pt-6 border-t border-white/15 grid grid-cols-3 gap-4 text-left">
+            <div className="mt-8 sm:mt-12 pt-5 sm:pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-3 gap-4 text-left">
               <div>
                 <span className="block text-base sm:text-lg font-normal text-white font-serif tracking-wide">
                   {heroMaterialHeading || '100% Solid'}
@@ -89,7 +89,7 @@ export default function HeroSection() {
                 <span className="block text-base sm:text-lg font-normal text-white font-serif tracking-wide">10-Year</span>
                 <span className="text-[10.5px] uppercase tracking-wider text-[#CBB093] font-medium">Structural Warranty</span>
               </div>
-              <div>
+              <div className="col-span-2 sm:col-span-1">
                 <span className="block text-base sm:text-lg font-normal text-white font-serif tracking-wide">Free White-Glove</span>
                 <span className="text-[10.5px] uppercase tracking-wider text-[#CBB093] font-medium">Delivery & Assembly</span>
               </div>

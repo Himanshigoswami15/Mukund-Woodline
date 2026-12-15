@@ -517,8 +517,8 @@ export default function AdminMaterialsPage() {
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-fade-in">
           <div onClick={() => setIsModalOpen(false)} className="fixed inset-0" />
-          <div className="relative bg-white rounded-3xl shadow-2xl max-w-lg w-full z-10 border border-[#E9DDCD] overflow-hidden">
-            <div className="p-5 bg-[#5B3826] text-white flex items-center justify-between">
+          <div className="relative bg-white rounded-3xl shadow-2xl max-w-lg w-full max-h-[92vh] flex flex-col z-10 border border-[#E9DDCD] overflow-hidden">
+            <div className="p-5 bg-[#5B3826] text-white flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
                 <Layers className="w-5 h-5 text-[#E9DDCD]" />
                 <h3 className="font-serif text-lg font-bold">
@@ -533,11 +533,11 @@ export default function AdminMaterialsPage() {
               </button>
             </div>
 
-            <form onSubmit={handleSave} className="p-6 space-y-4 text-xs text-[#292724]">
+            <form onSubmit={handleSave} className="p-5 sm:p-6 space-y-4 text-xs text-[#292724] overflow-y-auto">
               {/* Section Selection: 1. Timber, 2. MDF, 3. Veneer */}
               <div>
                 <label className="block font-semibold mb-1.5">Material Section *</label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                   {MATERIAL_CATEGORIES.map((cat) => {
                     const selected = formData.category === cat.id;
                     return (
@@ -545,7 +545,7 @@ export default function AdminMaterialsPage() {
                         type="button"
                         key={cat.id}
                         onClick={() => setFormData({ ...formData, category: cat.id })}
-                        className={`py-2.5 px-3 rounded-xl border font-bold text-xs transition-all cursor-pointer ${
+                        className={`py-2.5 px-2 sm:px-3 rounded-xl border font-bold text-xs transition-all cursor-pointer ${
                           selected
                             ? 'bg-[#5B3826] text-white border-[#5B3826] shadow-xs'
                             : 'bg-[#FAF7F2] text-[#5B3826] border-[#E9DDCD] hover:bg-[#E9DDCD]/50'

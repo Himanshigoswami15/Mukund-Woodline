@@ -50,6 +50,7 @@ export default function AdminTopNav({ onMenuToggle, onOpenQuickAction }) {
     if (path === '/admin' || path === '/admin/') return { title: "Dashboard Overview", section: "Main" };
     if (path.includes('/products')) return { title: "Product Management", section: "Catalog" };
     if (path.includes('/categories')) return { title: "Categories & Taxonomy", section: "Catalog" };
+    if (path.includes('/materials')) return { title: "Wood & Materials", section: "Catalog" };
     if (path.includes('/orders')) return { title: "Orders & Fulfillment", section: "Sales" };
     if (path.includes('/customers')) return { title: "Customer Directory", section: "Accounts" };
     if (path.includes('/inventory')) return { title: "Inventory & Stock Control", section: "Warehouse" };
@@ -86,26 +87,26 @@ export default function AdminTopNav({ onMenuToggle, onOpenQuickAction }) {
   };
 
   return (
-    <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-[#E9DDCD] shadow-2xs px-4 sm:px-6 py-3 transition-all">
-      <div className="flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-[#E9DDCD] shadow-2xs px-3 sm:px-6 py-3 transition-all">
+      <div className="flex items-center justify-between gap-2 sm:gap-4">
         
         {/* Left: Mobile hamburger & Page Breadcrumb */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <button
             onClick={onMenuToggle}
-            className="lg:hidden p-2 rounded-xl text-[#5B3826] hover:bg-[#F8F6F2] border border-[#E9DDCD]"
+            className="lg:hidden p-2 rounded-xl text-[#5B3826] hover:bg-[#F8F6F2] border border-[#E9DDCD] shrink-0"
             aria-label="Toggle navigation"
           >
             <Menu className="w-5 h-5" />
           </button>
 
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#77736D]">
               <span>Admin</span>
               <span>/</span>
-              <span className="text-[#5B3826] font-semibold">{section}</span>
+              <span className="text-[#5B3826] font-semibold truncate">{section}</span>
             </div>
-            <h1 className="font-serif text-lg sm:text-xl font-bold text-[#292724] tracking-tight leading-tight">
+            <h1 className="font-serif text-base sm:text-xl font-bold text-[#292724] tracking-tight leading-tight truncate">
               {title}
             </h1>
           </div>

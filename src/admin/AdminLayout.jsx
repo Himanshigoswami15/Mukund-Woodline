@@ -31,7 +31,7 @@ export default function AdminLayout() {
       />
 
       {/* 2. Main Content Wrapper */}
-      <div className={`flex-1 flex flex-col transition-all duration-300 ${
+      <div className={`flex-1 flex flex-col min-w-0 overflow-x-hidden transition-all duration-300 ${
         isSidebarCollapsed ? 'lg:pl-20' : 'lg:pl-64'
       }`}>
         {/* Top Navbar */}

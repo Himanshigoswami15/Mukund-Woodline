@@ -139,10 +139,10 @@ export default function ProductDetailPage() {
                 className="w-full h-full object-cover cursor-crosshair"
               />
 
-              {/* Magnifier Lens box */}
+              {/* Magnifier Lens box (desktop only) */}
               <div 
                 style={zoomStyle}
-                className="absolute inset-0 pointer-events-none bg-no-repeat bg-[length:200%_200%] transition-opacity duration-150 z-20"
+                className="hidden lg:block absolute inset-0 pointer-events-none bg-no-repeat bg-[length:200%_200%] transition-opacity duration-150 z-20"
               />
 
               {/* Badges */}
@@ -337,7 +337,7 @@ export default function ProductDetailPage() {
               </div>
 
               {/* Value propositions */}
-              <div className="mt-6 pt-4 border-t border-[#E6DFD5] grid grid-cols-3 gap-2 text-center text-[11px] text-[#5C5855]">
+              <div className="mt-6 pt-4 border-t border-[#E6DFD5] grid grid-cols-1 min-[420px]:grid-cols-3 gap-2 text-center text-[11px] text-[#5C5855]">
                 <div className="p-2 bg-white rounded-lg border border-[#E6DFD5]">
                   <ShieldCheck className="w-4 h-4 text-[#8C5835] mx-auto mb-1" />
                   <span className="font-semibold text-[#1E1E1E] block">10-Year Warranty</span>
@@ -407,9 +407,9 @@ export default function ProductDetailPage() {
                 <h4 className="font-serif text-sm font-bold text-[#1E1E1E] mb-3">Technical Specifications:</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   {Object.entries(product.features).map(([key, val]) => (
-                    <div key={key} className="p-3 bg-[#FAF7F2] rounded-xl flex justify-between">
+                    <div key={key} className="p-3 bg-[#FAF7F2] rounded-xl flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[#5C5855]">{key}:</span>
-                      <span className="font-semibold text-[#1E1E1E] text-right ml-4">{val}</span>
+                      <span className="font-semibold text-[#1E1E1E] sm:text-right">{val}</span>
                     </div>
                   ))}
                 </div>
@@ -477,7 +477,7 @@ export default function ProductDetailPage() {
         {/* 4. Related Handcrafted Furniture */}
         {relatedProducts.length > 0 && (
           <div className="mt-16">
-            <div className="flex items-center justify-between mb-8 pb-3 border-b border-[#E6DFD5]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-8 pb-3 border-b border-[#E6DFD5]">
               <h3 className="font-serif text-2xl font-bold text-[#1E1E1E]">
                 Complementary Furniture for Your Home
               </h3>

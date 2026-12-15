@@ -208,7 +208,7 @@ export default function AccountPage() {
                       {/* Items */}
                       <div className="divide-y divide-[#F3EFEA] border border-[#E6DFD5] rounded-xl overflow-hidden">
                         {ord.items.map((item, i) => (
-                          <div key={i} className="p-3.5 flex items-center justify-between text-xs bg-white">
+                          <div key={i} className="p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs bg-white">
                             <div className="flex items-center gap-3">
                               {item.image && (
                                 <img src={item.image} alt="" className="w-12 h-12 rounded object-cover border border-[#E6DFD5]" />

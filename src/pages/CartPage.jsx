@@ -87,7 +87,7 @@ export default function CartPage() {
       <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 pt-8">
         
         {/* Header */}
-        <div className="flex items-center justify-between pb-6 border-b border-[#E6DFD5]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-[#E6DFD5]">
           <div>
             <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E1E1E]">
               Your Shopping Cart
@@ -103,7 +103,7 @@ export default function CartPage() {
 
         {/* Free Shipping Progress Indicator */}
         <div className="mt-6 p-4 bg-white rounded-2xl border border-[#E6DFD5] shadow-xs">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#3B2213] mb-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#3B2213] mb-2">
             <div className="flex items-center gap-1.5">
               <Truck className="w-4 h-4 text-[#8C5835]" />
               <span>
