@@ -316,3 +316,110 @@ export async function deleteCategoryFromNeon(id) {
     return false;
   }
 }
+
+let materialsTablePromise = null;
+
+/**
+ * Ensure wood_materials table exists in Neon Postgres
+ */
+async function ensureMaterialsTable(sql) {
+  if (!materialsTablePromise) {
+    materialsTablePromise = sql`
+      CREATE TABLE IF NOT EXISTS wood_materials (
+        id VARCHAR(128) PRIMARY KEY,
+        category VARCHAR(32) NOT NULL,
+        name TEXT NOT NULL,
+        spec TEXT DEFAULT '',
+        description TEXT DEFAULT '',
+        status VARCHAR(32) DEFAULT 'Active',
+        show_in_hero BOOLEAN DEFAULT true,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+      );
+    `.catch(err => {
+      materialsTablePromise = null;
+      throw err;
+    });
+  }
+  return materialsTablePromise;
+}
+
+/**
+ * Fetch all wood materials (Timber, MDF, Veneer) stored in Neon Postgres
+ */
+export async function fetchMaterialsFromNeon() {
+  const sql = getNeonSql();
+  if (!sql) return null;
+
+  try {
+    await ensureMaterialsTable(sql);
+    const rows = await sql`SELECT * FROM wood_materials ORDER BY created_at ASC`;
+    return rows.map(r => ({
+      id: r.id,
+      category: r.category,
+      name: r.name,
+      spec: r.spec || '',
+      description: r.description || '',
+      status: r.status || 'Active',
+      showInHero: r.show_in_hero !== false,
+      createdAt: r.created_at
+    }));
+  } catch (err) {
+    console.error('[Neon] Failed to fetch wood materials from Postgres:', err);
+    return null;
+  }
+}
+
+/**
+ * Save or update a wood material item permanently in Neon Postgres
+ */
+export async function saveMaterialToNeon(mat) {
+  const sql = getNeonSql();
+  if (!sql) return false;
+
+  try {
+    await ensureMaterialsTable(sql);
+    await sql`
+      INSERT INTO wood_materials (
+        id, category, name, spec, description, status, show_in_hero
+      ) VALUES (
+        ${mat.id},
+        ${mat.category},
+        ${mat.name},
+        ${mat.spec || ''},
+        ${mat.description || ''},
+        ${mat.status || 'Active'},
+        ${mat.showInHero !== false}
+      )
+      ON CONFLICT (id) DO UPDATE SET
+        category = EXCLUDED.category,
+        name = EXCLUDED.name,
+        spec = EXCLUDED.spec,
+        description = EXCLUDED.description,
+        status = EXCLUDED.status,
+        show_in_hero = EXCLUDED.show_in_hero;
+    `;
+    console.log(`[Neon] Permanently saved material "${mat.name}" (${mat.category}) in Postgres!`);
+    return true;
+  } catch (err) {
+    console.error(`[Neon] Failed to save material ${mat.id}:`, err);
+    return false;
+  }
+}
+
+/**
+ * Delete a wood material item permanently from Neon Postgres
+ */
+export async function deleteMaterialFromNeon(id) {
+  const sql = getNeonSql();
+  if (!sql) return false;
+
+  try {
+    await ensureMaterialsTable(sql);
+    await sql`DELETE FROM wood_materials WHERE id = ${id}`;
+    console.log(`[Neon] Permanently deleted material "${id}" from Postgres!`);
+    return true;
+  } catch (err) {
+    console.error(`[Neon] Failed to delete material ${id}:`, err);
+    return false;
+  }
+}

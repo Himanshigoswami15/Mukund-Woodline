@@ -1,8 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck, Truck, CheckCircle2 } from 'lucide-react';
+import { useShop } from '../../context/ShopContext';
 
 export default function HeroSection() {
+  const { materials, heroMaterialHeading } = useShop();
+
+  const activeHeroMaterials = (materials || []).filter(
+    (m) => m.status !== 'Hidden' && m.showInHero !== false
+  );
   return (
     <section className="relative overflow-hidden bg-[#FAF7F2]">
       {/* Hero Banner Container */}
@@ -55,8 +61,29 @@ export default function HeroSection() {
             {/* Craftsmanship Guarantees bar */}
             <div className="mt-12 pt-6 border-t border-white/15 grid grid-cols-3 gap-4 text-left">
               <div>
-                <span className="block text-base sm:text-lg font-normal text-white font-serif tracking-wide">100% Solid</span>
-                <span className="text-[10.5px] uppercase tracking-wider text-[#CBB093] font-medium">Sheesham & Teak Wood</span>
+                <span className="block text-base sm:text-lg font-normal text-white font-serif tracking-wide">
+                  {heroMaterialHeading || '100% Solid'}
+                </span>
+                <div className="text-[10.5px] uppercase tracking-wider text-[#CBB093] font-medium leading-snug">
+                  {activeHeroMaterials.length > 0 ? (
+                    activeHeroMaterials.map((mat, idx) => (
+                      <React.Fragment key={mat.id || idx}>
+                        <Link
+                          to={`/shop?material=${encodeURIComponent(mat.name)}`}
+                          className="hover:text-white transition-colors"
+                          title={mat.spec ? `${mat.name} (${mat.spec})` : mat.name}
+                        >
+                          {mat.name}
+                        </Link>
+                        {idx < activeHeroMaterials.length - 1 && (
+                          <span>{activeHeroMaterials.length === 2 ? ' & ' : ' • '}</span>
+                        )}
+                      </React.Fragment>
+                    ))
+                  ) : (
+                    <span>Sheesham &amp; Teak Wood</span>
+                  )}
+                </div>
               </div>
               <div>
                 <span className="block text-base sm:text-lg font-normal text-white font-serif tracking-wide">10-Year</span>

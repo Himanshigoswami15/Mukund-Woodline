@@ -24,6 +24,7 @@ export default function ProductListingPage() {
   const searchParam = searchParams.get('search');
   const subParam = searchParams.get('sub');
   const tagParam = searchParams.get('tag');
+  const materialParam = searchParams.get('material');
 
   // Filter state
   const [filters, setFilters] = useState({
@@ -64,6 +65,9 @@ export default function ProductListingPage() {
   } else if (matchedRoom) {
     pageTitle = `${matchedRoom.name} Furniture`;
     pageDescription = matchedRoom.description;
+  } else if (materialParam) {
+    pageTitle = `${materialParam} Collection`;
+    pageDescription = `Handcrafted furniture featuring ${materialParam} from our workshop.`;
   } else if (searchParam) {
     pageTitle = `Search Results for "${searchParam}"`;
     pageDescription = `Showing available solid wood pieces matching your inquiry.`;
@@ -131,6 +135,16 @@ export default function ProductListingPage() {
       );
     }
 
+    // Material URL param
+    if (materialParam) {
+      const mQuery = materialParam.toLowerCase();
+      result = result.filter(p =>
+        (p.material || '').toLowerCase().includes(mQuery) ||
+        (p.name || '').toLowerCase().includes(mQuery) ||
+        (p.description || '').toLowerCase().includes(mQuery)
+      );
+    }
+
     // Tag param
     if (tagParam === 'bestseller') {
       result = result.filter(p => p.badge === 'Bestseller' || p.rating >= 4.8);
@@ -184,7 +198,7 @@ export default function ProductListingPage() {
     }
 
     return result;
-  }, [slug, searchParam, subParam, tagParam, filters, sortBy, matchedCategory, matchedRoom]);
+  }, [slug, searchParam, subParam, tagParam, materialParam, filters, sortBy, matchedCategory, matchedRoom, sourceProducts]);
 
   const displayedProducts = filteredProducts.slice(0, visibleCount);
 
@@ -213,6 +227,12 @@ export default function ProductListingPage() {
             <>
               <ChevronRight className="w-3.5 h-3.5 text-[#8C5835]" />
               <span className="font-semibold text-[#3B2213]">Search: {searchParam}</span>
+            </>
+          )}
+          {materialParam && (
+            <>
+              <ChevronRight className="w-3.5 h-3.5 text-[#8C5835]" />
+              <span className="font-semibold text-[#3B2213]">Material: {materialParam}</span>
             </>
           )}
         </div>

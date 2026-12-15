@@ -28,6 +28,7 @@ import AdminLoginPage from './admin/pages/AdminLoginPage';
 import AdminDashboardPage from './admin/pages/AdminDashboardPage';
 import AdminProductsPage from './admin/pages/AdminProductsPage';
 import AdminCategoriesPage from './admin/pages/AdminCategoriesPage';
+import AdminMaterialsPage from './admin/pages/AdminMaterialsPage';
 import AdminOrdersPage from './admin/pages/AdminOrdersPage';
 import AdminCustomersPage from './admin/pages/AdminCustomersPage';
 import AdminInventoryPage from './admin/pages/AdminInventoryPage';
@@ -99,6 +100,7 @@ export default function App() {
               <Route path="dashboard" element={<AdminDashboardPage />} />
               <Route path="products" element={<AdminProductsPage />} />
               <Route path="categories" element={<AdminCategoriesPage />} />
+              <Route path="materials" element={<AdminMaterialsPage />} />
               <Route path="orders" element={<AdminOrdersPage />} />
               <Route path="customers" element={<AdminCustomersPage />} />
               <Route path="inventory" element={<AdminInventoryPage />} />

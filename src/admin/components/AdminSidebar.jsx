@@ -4,6 +4,7 @@ import {
   LayoutDashboard, 
   Package, 
   FolderTree, 
+  Layers,
   ShoppingBag, 
   Users, 
   Warehouse, 
@@ -33,6 +34,7 @@ export default function AdminSidebar({ isCollapsed, setIsCollapsed, isMobileOpen
     { name: "Dashboard", path: "/admin", icon: LayoutDashboard, exact: true },
     { name: "Products", path: "/admin/products", icon: Package },
     { name: "Categories", path: "/admin/categories", icon: FolderTree },
+    { name: "Wood & Materials", path: "/admin/materials", icon: Layers },
     { 
       name: "Orders", 
       path: "/admin/orders", 

@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { PRODUCTS, CATEGORIES } from '../data/products';
-import { saveOrderToNeon, fetchCategoriesFromNeon } from '../services/neonService';
+import { DEFAULT_MATERIALS, DEFAULT_HERO_MATERIAL_HEADING } from '../data/materials';
+import { saveOrderToNeon, fetchCategoriesFromNeon, fetchMaterialsFromNeon } from '../services/neonService';
 
 const ShopContext = createContext();
 
@@ -44,6 +45,49 @@ export const ShopProvider = ({ children }) => {
     return PRODUCTS;
   });
 
+  // Wood Materials (Timber, MDF, Veneer) synchronized from Admin / Neon Postgres
+  const [materials, setMaterials] = useState(() => {
+    try {
+      const saved = localStorage.getItem('mw_admin_materials');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          return parsed;
+        }
+      }
+    } catch (e) {
+      console.warn('[ShopContext] Error reading mw_admin_materials:', e);
+    }
+    return DEFAULT_MATERIALS;
+  });
+
+  const [heroMaterialHeading, setHeroMaterialHeading] = useState(() => {
+    try {
+      return localStorage.getItem('mw_hero_material_heading') || DEFAULT_HERO_MATERIAL_HEADING;
+    } catch {
+      return DEFAULT_HERO_MATERIAL_HEADING;
+    }
+  });
+
+  // Fetch live wood materials permanently saved in Neon Lakebase Postgres
+  const refreshMaterials = async () => {
+    try {
+      const cloudMats = await fetchMaterialsFromNeon();
+      if (cloudMats && cloudMats.length > 0) {
+        setMaterials(cloudMats);
+        try {
+          localStorage.setItem('mw_admin_materials', JSON.stringify(cloudMats));
+        } catch (e) {
+          // ignore quota overflow
+        }
+        return cloudMats;
+      }
+    } catch (e) {
+      console.warn('[ShopContext] Failed to fetch materials from Neon:', e);
+    }
+    return null;
+  };
+
   // Fetch live categories permanently saved in Neon Lakebase Postgres
   const refreshCategories = async () => {
     try {
@@ -65,8 +109,9 @@ export const ShopProvider = ({ children }) => {
 
   useEffect(() => {
     refreshCategories();
+    refreshMaterials();
 
-    // Listen to real-time updates when categories or products are modified in admin
+    // Listen to real-time updates when categories, products, or materials are modified in admin
     const handleCategoriesUpdate = (e) => {
       if (e?.detail && Array.isArray(e.detail)) {
         setCategories(e.detail);
@@ -103,14 +148,47 @@ export const ShopProvider = ({ children }) => {
       }
     };
 
+    const handleMaterialsUpdate = (e) => {
+      if (e?.detail) {
+        if (Array.isArray(e.detail.materials)) {
+          setMaterials(e.detail.materials);
+        } else if (Array.isArray(e.detail)) {
+          setMaterials(e.detail);
+        }
+        if (typeof e.detail.heading === 'string') {
+          setHeroMaterialHeading(e.detail.heading);
+        }
+        return;
+      }
+      try {
+        const saved = localStorage.getItem('mw_admin_materials');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            setMaterials(parsed);
+          }
+        }
+        const savedHeading = localStorage.getItem('mw_hero_material_heading');
+        if (savedHeading !== null) {
+          setHeroMaterialHeading(savedHeading);
+        }
+      } catch (err) {
+        console.error('[ShopContext] Error syncing materials:', err);
+      }
+    };
+
     window.addEventListener('storage', handleCategoriesUpdate);
+    window.addEventListener('storage', handleMaterialsUpdate);
     window.addEventListener('mw_categories_updated', handleCategoriesUpdate);
     window.addEventListener('mw_products_updated', handleProductsUpdate);
+    window.addEventListener('mw_materials_updated', handleMaterialsUpdate);
 
     return () => {
       window.removeEventListener('storage', handleCategoriesUpdate);
+      window.removeEventListener('storage', handleMaterialsUpdate);
       window.removeEventListener('mw_categories_updated', handleCategoriesUpdate);
       window.removeEventListener('mw_products_updated', handleProductsUpdate);
+      window.removeEventListener('mw_materials_updated', handleMaterialsUpdate);
     };
   }, []);
   // Cart state persisted in localStorage
@@ -519,7 +597,12 @@ export const ShopProvider = ({ children }) => {
         setCategories,
         refreshCategories,
         products,
-        setProducts
+        setProducts,
+        materials,
+        setMaterials,
+        refreshMaterials,
+        heroMaterialHeading,
+        setHeroMaterialHeading
       }}
     >
       {children}

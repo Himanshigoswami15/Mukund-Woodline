@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, RotateCcw, Filter, Check } from 'lucide-react';
+import { useShop } from '../../context/ShopContext';
 
 export default function ProductFilters({ 
   filters, 
@@ -7,6 +8,8 @@ export default function ProductFilters({
   totalResults, 
   onCloseMobile 
 }) {
+  const { materials: adminMaterials } = useShop();
+
   const priceRanges = [
     { label: "Under ₹20,000", min: 0, max: 20000 },
     { label: "₹20,000 - ₹35,000", min: 20000, max: 35000 },
@@ -14,13 +17,22 @@ export default function ProductFilters({
     { label: "Above ₹50,000", min: 50000, max: 1000000 }
   ];
 
-  const materials = [
+  const baseMaterials = [
+    "Timber",
+    "MDF",
+    "Veneer",
     "Solid Sheesham Wood",
     "Solid Teak Wood",
     "Mango Wood & Cane",
     "Natural Latex",
     "Marble & Brass"
   ];
+
+  const dynamicMaterialNames = (adminMaterials || [])
+    .filter(m => m.status !== 'Hidden' && m.name)
+    .map(m => m.name);
+
+  const materials = Array.from(new Set([...dynamicMaterialNames, ...baseMaterials]));
 
   const finishes = [
     "Warm Walnut",

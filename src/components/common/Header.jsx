@@ -165,20 +165,20 @@ export default function Header() {
       </div>
 
       {/* 2. Main Header Bar */}
-      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-3.5">
+      <div className="w-full bg-[#161413] text-[#FAF7F2] px-4 sm:px-8 lg:px-12 xl:px-16 py-3.5 border-b border-[#2D2622]">
         <div className="flex items-center justify-between gap-4">
           
           {/* Mobile hamburger menu */}
           <button 
             onClick={() => setIsMobileMenuOpen(true)}
-            className="lg:hidden p-2 text-[#3B2213] hover:bg-[#E6DFD5]/50 rounded-lg transition-colors"
+            className="lg:hidden p-2 text-[#FAF7F2] hover:bg-white/10 rounded-lg transition-colors"
             aria-label="Open navigation menu"
           >
             <Menu className="w-6 h-6" />
           </button>
 
           {/* Brand Logo & Wordmark */}
-          <BrandLogo size="md" />
+          <BrandLogo size="md" variant="dark" />
 
           {/* Large Search Bar */}
           <div ref={searchRef} className="relative flex-1 max-w-xl mx-4 hidden md:block">
@@ -192,12 +192,12 @@ export default function Header() {
                 }}
                 onFocus={() => setIsSearchOpen(true)}
                 placeholder="Search sofas, beds, wardrobes, dining tables..."
-                className="w-full pl-11 pr-24 py-2.5 text-sm bg-white border border-[#D3C5B4] rounded-full text-[#1E1E1E] placeholder-[#5C5855]/70 focus:outline-none focus:ring-2 focus:ring-[#8C5835]/30 focus:border-[#3B2213] shadow-inner transition-all"
+                className="w-full pl-11 pr-24 py-2.5 text-sm bg-[#FAF7F2] border border-[#3B2F2A] rounded-full text-[#1E1E1E] placeholder-[#5C5855]/75 focus:outline-none focus:ring-2 focus:ring-[#B4845C]/40 focus:border-[#B4845C] shadow-inner transition-all"
               />
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8C5835]" />
               <button
                 type="submit"
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 px-4 py-1.5 bg-[#3B2213] hover:bg-[#54321D] text-white text-xs font-medium rounded-full transition-colors flex items-center gap-1 shadow-xs"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 px-4 py-1.5 bg-[#B4845C] hover:bg-[#8C5835] text-white text-xs font-medium rounded-full transition-colors flex items-center gap-1 shadow-xs"
               >
                 <span>Search</span>
               </button>
@@ -271,15 +271,15 @@ export default function Header() {
                   setIsAuthModalOpen(true);
                 }
               }}
-              className="flex items-center gap-2 p-2 hover:bg-[#E6DFD5]/40 rounded-lg text-[#3B2213] transition-colors"
+              className="flex items-center gap-2 p-2 hover:bg-white/10 rounded-lg text-[#FAF7F2] transition-colors"
               title={user?.isLoggedIn ? `Logged in as ${user.name}` : "Sign In / Register"}
             >
-              <div className="w-8 h-8 rounded-full bg-[#E6DFD5] flex items-center justify-center text-[#3B2213]">
+              <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[#E6DFD5]">
                 <User className="w-4 h-4" />
               </div>
               <div className="hidden xl:flex flex-col text-left">
-                <span className="text-[10px] uppercase tracking-wider text-[#8C5835] font-medium">Account</span>
-                <span className="text-xs font-semibold text-[#3B2213] max-w-[90px] truncate">
+                <span className="text-[10px] uppercase tracking-wider text-[#CBB093] font-medium">Account</span>
+                <span className="text-xs font-semibold text-[#FAF7F2] max-w-[90px] truncate">
                   {user?.isLoggedIn ? user.name.split(' ')[0] : "Sign In"}
                 </span>
               </div>
@@ -288,10 +288,10 @@ export default function Header() {
             {/* Wishlist Button */}
             <Link
               to="/wishlist"
-              className="relative p-2 hover:bg-[#E6DFD5]/40 rounded-lg text-[#3B2213] transition-colors"
+              className="relative p-2 hover:bg-white/10 rounded-lg text-[#FAF7F2] transition-colors"
               title="View Wishlist"
             >
-              <div className="w-8 h-8 rounded-full bg-[#E6DFD5] flex items-center justify-center text-[#3B2213]">
+              <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-[#E6DFD5]">
                 <Heart className="w-4 h-4" />
               </div>
               {wishlistCount > 0 && (
@@ -304,10 +304,10 @@ export default function Header() {
             {/* Shopping Cart Button */}
             <Link
               to="/cart"
-              className="relative flex items-center gap-2 p-2 hover:bg-[#E6DFD5]/40 rounded-lg text-[#3B2213] transition-colors group"
+              className="relative flex items-center gap-2 p-2 hover:bg-white/10 rounded-lg text-[#FAF7F2] transition-colors group"
               title="Shopping Cart"
             >
-              <div className="w-8 h-8 rounded-full bg-[#3B2213] flex items-center justify-center text-white group-hover:bg-[#54321D] transition-colors shadow-xs">
+              <div className="w-8 h-8 rounded-full bg-[#B4845C] flex items-center justify-center text-white group-hover:bg-[#8C5835] transition-colors shadow-xs">
                 <ShoppingBag className="w-4 h-4 text-[#FAF7F2]" />
               </div>
               {cartCount > 0 && (
@@ -316,8 +316,8 @@ export default function Header() {
                 </span>
               )}
               <div className="hidden xl:flex flex-col text-left">
-                <span className="text-[11px] text-[#5C5855]">Cart</span>
-                <span className="text-xs font-semibold text-[#3B2213]">
+                <span className="text-[11px] text-[#CBB093]">Cart</span>
+                <span className="text-xs font-semibold text-[#FAF7F2]">
                   {cartCount > 0 ? `${cartCount} Item${cartCount > 1 ? 's' : ''}` : "Empty"}
                 </span>
               </div>
@@ -335,12 +335,12 @@ export default function Header() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search sofas, beds, wardrobes, dining..."
-              className="w-full pl-9 pr-16 py-2 text-xs bg-white border border-[#D3C5B4] rounded-full text-[#1E1E1E] focus:outline-none focus:border-[#3B2213]"
+              className="w-full pl-9 pr-16 py-2 text-xs bg-[#FAF7F2] border border-[#3B2F2A] rounded-full text-[#1E1E1E] focus:outline-none focus:border-[#B4845C]"
             />
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8C5835]" />
             <button
               type="submit"
-              className="absolute right-1 top-1/2 -translate-y-1/2 px-3 py-1 bg-[#3B2213] text-white text-[11px] font-medium rounded-full"
+              className="absolute right-1 top-1/2 -translate-y-1/2 px-3 py-1 bg-[#B4845C] text-white text-[11px] font-medium rounded-full"
             >
               Search
             </button>

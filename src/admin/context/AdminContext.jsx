@@ -640,6 +640,7 @@ export const AdminProvider = ({ children }) => {
     try {
       localStorage.setItem('mw_admin_products', JSON.stringify(adminProducts));
     } catch (e) { console.error(e); }
+    window.dispatchEvent(new CustomEvent('mw_products_updated', { detail: adminProducts }));
   }, [adminProducts]);
 
   useEffect(() => {

@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { X, Upload, Plus, Trash2, Check, Image as ImageIcon } from 'lucide-react';
 import { CATEGORIES } from '../../data/products';
+import { MATERIAL_CATEGORIES } from '../../data/materials';
 import { useAdmin } from '../context/AdminContext';
 import { useShop } from '../../context/ShopContext';
 
 export default function ProductFormModal({ isOpen, onClose, productToEdit, onSave }) {
   const { addProduct, updateProduct } = useAdmin();
-  const { categories } = useShop();
+  const { categories, materials } = useShop();
   const availableCategories = (categories && categories.length > 0) ? categories : CATEGORIES;
+  const activeMaterials = (materials || []).filter(m => m.status !== 'Hidden');
 
   const [formData, setFormData] = useState({
     name: '',
@@ -352,7 +354,39 @@ export default function ProductFormModal({ isOpen, onClose, productToEdit, onSav
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block font-semibold mb-1">Primary Material *</label>
+                <label className="block font-semibold mb-1">Primary Material (Timber / MDF / Veneer) *</label>
+                <select
+                  value={
+                    activeMaterials.some(m => m.name === formData.material) ||
+                    ['Timber', 'MDF', 'Veneer'].includes(formData.material)
+                      ? formData.material
+                      : '__custom__'
+                  }
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val === '__custom__') {
+                      setFormData(prev => ({ ...prev, material: '' }));
+                    } else {
+                      setFormData(prev => ({ ...prev, material: val }));
+                    }
+                  }}
+                  className="w-full px-3 py-2 border border-[#E9DDCD] rounded-xl focus:outline-none focus:border-[#5B3826] bg-white cursor-pointer mb-1.5"
+                >
+                  {MATERIAL_CATEGORIES.map((group) => {
+                    const groupItems = activeMaterials.filter(m => m.category === group.id);
+                    return (
+                      <optgroup key={group.id} label={group.label}>
+                        <option value={group.name}>{group.name} (General)</option>
+                        {groupItems.map((m) => (
+                          <option key={m.id} value={m.name}>
+                            {m.name}{m.spec ? ` — ${m.spec}` : ''}
+                          </option>
+                        ))}
+                      </optgroup>
+                    );
+                  })}
+                  <option value="__custom__">Other / Custom Material Name...</option>
+                </select>
                 <input
                   type="text"
                   required
