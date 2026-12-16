@@ -12,10 +12,11 @@ import {
 import ProductCard from '../components/products/ProductCard';
 import ProductFilters from '../components/products/ProductFilters';
 import { PRODUCTS, CATEGORIES, ROOMS } from '../data/products';
+import { MATERIAL_CATEGORIES } from '../data/materials';
 import { useShop } from '../context/ShopContext';
 
 export default function ProductListingPage() {
-  const { categories, products } = useShop();
+  const { categories, products, materials: adminMaterials } = useShop();
   const sourceCategories = (categories && categories.length > 0) ? categories : CATEGORIES;
   const sourceProducts = (products && products.length > 0) ? products : PRODUCTS;
 
@@ -138,11 +139,24 @@ export default function ProductListingPage() {
     // Material URL param
     if (materialParam) {
       const mQuery = materialParam.toLowerCase();
-      result = result.filter(p =>
-        (p.material || '').toLowerCase().includes(mQuery) ||
-        (p.name || '').toLowerCase().includes(mQuery) ||
-        (p.description || '').toLowerCase().includes(mQuery)
+      const matchedSection = MATERIAL_CATEGORIES.find(
+        (c) => c.name.toLowerCase() === mQuery || c.id.toLowerCase() === mQuery
       );
+      const sectionItemNames = matchedSection
+        ? (adminMaterials || [])
+            .filter((m) => m.category === matchedSection.id && m.status !== 'Hidden')
+            .map((m) => m.name.toLowerCase())
+        : [];
+      const searchTerms = Array.from(new Set([mQuery, ...sectionItemNames]));
+
+      result = result.filter((p) => {
+        const pMat = (p.material || '').toLowerCase();
+        const pName = (p.name || '').toLowerCase();
+        const pDesc = (p.description || '').toLowerCase();
+        return searchTerms.some(
+          (term) => pMat.includes(term) || pName.includes(term) || pDesc.includes(term)
+        );
+      });
     }
 
     // Tag param
@@ -198,7 +212,7 @@ export default function ProductListingPage() {
     }
 
     return result;
-  }, [slug, searchParam, subParam, tagParam, materialParam, filters, sortBy, matchedCategory, matchedRoom, sourceProducts]);
+  }, [slug, searchParam, subParam, tagParam, materialParam, filters, sortBy, matchedCategory, matchedRoom, sourceProducts, adminMaterials]);
 
   const displayedProducts = filteredProducts.slice(0, visibleCount);
 

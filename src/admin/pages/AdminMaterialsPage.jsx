@@ -10,7 +10,8 @@ import {
   RefreshCw,
   Eye,
   EyeOff,
-  Sparkles
+  Sparkles,
+  Upload
 } from 'lucide-react';
 import {
   MATERIAL_CATEGORIES,
@@ -69,6 +70,7 @@ export default function AdminMaterialsPage() {
     name: '',
     spec: '',
     description: '',
+    image: '',
     status: 'Active',
     showInHero: true
   });
@@ -134,6 +136,7 @@ export default function AdminMaterialsPage() {
       name: '',
       spec: '',
       description: '',
+      image: '',
       status: 'Active',
       showInHero: true
     });
@@ -147,10 +150,27 @@ export default function AdminMaterialsPage() {
       name: mat.name || '',
       spec: mat.spec || '',
       description: mat.description || '',
+      image: mat.image || '',
       status: mat.status || 'Active',
       showInHero: mat.showInHero !== false
     });
     setIsModalOpen(true);
+  };
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      alert('Please choose an image file (PNG, JPG, JPEG, WEBP).');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      if (event.target?.result) {
+        setFormData((prev) => ({ ...prev, image: event.target.result }));
+      }
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSave = async (e) => {
@@ -165,6 +185,7 @@ export default function AdminMaterialsPage() {
           name: formData.name.trim(),
           spec: formData.spec.trim(),
           description: formData.description.trim(),
+          image: formData.image.trim(),
           status: formData.status,
           showInHero: formData.showInHero
         }
@@ -174,6 +195,7 @@ export default function AdminMaterialsPage() {
           name: formData.name.trim(),
           spec: formData.spec.trim(),
           description: formData.description.trim(),
+          image: formData.image.trim(),
           status: formData.status,
           showInHero: formData.showInHero
         };
@@ -257,10 +279,10 @@ export default function AdminMaterialsPage() {
             )}
           </div>
           <h2 className="font-serif text-2xl font-bold text-[#292724]">
-            Wood & Materials (Timber, MDF, Veneer)
+            Wood &amp; Materials (Timber, MDF, Veneer, Ply)
           </h2>
           <p className="text-xs text-[#77736D] mt-0.5">
-            Add materials under 1. Timber, 2. MDF, or 3. Veneer — active items automatically appear in the homepage Hero section and Product form.
+            Add materials under 1. Timber, 2. MDF, 3. Veneer, or 4. Ply — active items update the homepage showcase, Hero section, and Product form.
           </p>
         </div>
 
@@ -383,13 +405,20 @@ export default function AdminMaterialsPage() {
               {/* Section Banner */}
               <div className="p-5 bg-[#FAF7F2] border-b border-[#E9DDCD] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#5B3826] text-white font-serif font-bold text-sm flex items-center justify-center shrink-0">
-                    {section.number}
+                  <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#E9DDCD] shrink-0 bg-[#23140A]">
+                    <img
+                      src={section.image}
+                      alt={section.name}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="px-2 py-0.5 rounded-md bg-[#5B3826] text-white font-bold text-[10px]">
+                        #{section.number}
+                      </span>
                       <h3 className="font-serif text-lg font-bold text-[#292724]">
-                        {section.label}
+                        {section.name}
                       </h3>
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#E9DDCD]/70 text-[#5B3826]">
                         {section.badge}
@@ -534,10 +563,10 @@ export default function AdminMaterialsPage() {
             </div>
 
             <form onSubmit={handleSave} className="p-5 sm:p-6 space-y-4 text-xs text-[#292724] overflow-y-auto">
-              {/* Section Selection: 1. Timber, 2. MDF, 3. Veneer */}
+              {/* Section Selection: 1. Timber, 2. MDF, 3. Veneer, 4. Ply */}
               <div>
                 <label className="block font-semibold mb-1.5">Material Section *</label>
-                <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
                   {MATERIAL_CATEGORIES.map((cat) => {
                     const selected = formData.category === cat.id;
                     return (
@@ -570,10 +599,39 @@ export default function AdminMaterialsPage() {
                       ? 'e.g. Burma Teak Timber'
                       : formData.category === 'mdf'
                       ? 'e.g. Moisture-Resistant HDHMR MDF'
-                      : 'e.g. Natural Walnut Veneer'
+                      : formData.category === 'veneer'
+                      ? 'e.g. Natural Walnut Veneer'
+                      : 'e.g. BWP Marine Grade Ply'
                   }
                   className="w-full px-3 py-2.5 border border-[#E9DDCD] rounded-xl focus:outline-none focus:border-[#5B3826]"
                 />
+              </div>
+
+              <div>
+                <label className="block font-semibold mb-1">Card Image URL or Upload (Optional)</label>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    value={formData.image}
+                    onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+                    placeholder="Default section photo used if empty..."
+                    className="flex-1 px-3 py-2 border border-[#E9DDCD] rounded-xl focus:outline-none focus:border-[#5B3826]"
+                  />
+                  <label
+                    htmlFor="material-image-upload"
+                    className="px-3.5 py-2 bg-[#FAF7F2] hover:bg-[#E9DDCD] text-[#5B3826] border border-[#E9DDCD] rounded-xl font-semibold flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                  >
+                    <Upload className="w-3.5 h-3.5" />
+                    <span>Upload</span>
+                  </label>
+                  <input
+                    id="material-image-upload"
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageUpload}
+                    className="hidden"
+                  />
+                </div>
               </div>
 
               <div>

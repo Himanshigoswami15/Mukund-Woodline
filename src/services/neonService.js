@@ -324,18 +324,24 @@ let materialsTablePromise = null;
  */
 async function ensureMaterialsTable(sql) {
   if (!materialsTablePromise) {
-    materialsTablePromise = sql`
-      CREATE TABLE IF NOT EXISTS wood_materials (
-        id VARCHAR(128) PRIMARY KEY,
-        category VARCHAR(32) NOT NULL,
-        name TEXT NOT NULL,
-        spec TEXT DEFAULT '',
-        description TEXT DEFAULT '',
-        status VARCHAR(32) DEFAULT 'Active',
-        show_in_hero BOOLEAN DEFAULT true,
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-      );
-    `.catch(err => {
+    materialsTablePromise = (async () => {
+      await sql`
+        CREATE TABLE IF NOT EXISTS wood_materials (
+          id VARCHAR(128) PRIMARY KEY,
+          category VARCHAR(32) NOT NULL,
+          name TEXT NOT NULL,
+          spec TEXT DEFAULT '',
+          description TEXT DEFAULT '',
+          image TEXT DEFAULT '',
+          status VARCHAR(32) DEFAULT 'Active',
+          show_in_hero BOOLEAN DEFAULT true,
+          created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+        );
+      `;
+      await sql`
+        ALTER TABLE wood_materials ADD COLUMN IF NOT EXISTS image TEXT DEFAULT '';
+      `;
+    })().catch(err => {
       materialsTablePromise = null;
       throw err;
     });
@@ -344,7 +350,7 @@ async function ensureMaterialsTable(sql) {
 }
 
 /**
- * Fetch all wood materials (Timber, MDF, Veneer) stored in Neon Postgres
+ * Fetch all wood materials (Timber, MDF, Veneer, Ply) stored in Neon Postgres
  */
 export async function fetchMaterialsFromNeon() {
   const sql = getNeonSql();
@@ -359,6 +365,7 @@ export async function fetchMaterialsFromNeon() {
       name: r.name,
       spec: r.spec || '',
       description: r.description || '',
+      image: r.image || '',
       status: r.status || 'Active',
       showInHero: r.show_in_hero !== false,
       createdAt: r.created_at
@@ -380,13 +387,14 @@ export async function saveMaterialToNeon(mat) {
     await ensureMaterialsTable(sql);
     await sql`
       INSERT INTO wood_materials (
-        id, category, name, spec, description, status, show_in_hero
+        id, category, name, spec, description, image, status, show_in_hero
       ) VALUES (
         ${mat.id},
         ${mat.category},
         ${mat.name},
         ${mat.spec || ''},
         ${mat.description || ''},
+        ${mat.image || ''},
         ${mat.status || 'Active'},
         ${mat.showInHero !== false}
       )
@@ -395,6 +403,7 @@ export async function saveMaterialToNeon(mat) {
         name = EXCLUDED.name,
         spec = EXCLUDED.spec,
         description = EXCLUDED.description,
+        image = EXCLUDED.image,
         status = EXCLUDED.status,
         show_in_hero = EXCLUDED.show_in_hero;
     `;

@@ -354,7 +354,7 @@ export default function ProductFormModal({ isOpen, onClose, productToEdit, onSav
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block font-semibold mb-1">Primary Material (Timber / MDF / Veneer) *</label>
+                <label className="block font-semibold mb-1">Primary Material (Timber / MDF / Veneer / Ply) *</label>
                 <select
                   value={
                     activeMaterials.some(m => m.name === formData.material) ||

@@ -21,6 +21,7 @@ export default function ProductFilters({
     "Timber",
     "MDF",
     "Veneer",
+    "Ply",
     "Solid Sheesham Wood",
     "Solid Teak Wood",
     "Mango Wood & Cane",

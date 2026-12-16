@@ -1,5 +1,6 @@
 import React from 'react';
 import HeroSection from '../components/home/HeroSection';
+import MaterialShowcase from '../components/home/MaterialShowcase';
 import CategoryGrid from '../components/home/CategoryGrid';
 import FeaturedProducts from '../components/home/FeaturedProducts';
 import PromotionalBanner from '../components/home/PromotionalBanner';
@@ -13,6 +14,9 @@ export default function HomePage() {
     <main className="min-h-screen">
       {/* 1. Homepage Hero Section */}
       <HeroSection />
+
+      {/* 1B. Wood & Board Materials (1. Timber, 2. MDF, 3. Veneer, 4. Ply) */}
+      <MaterialShowcase />
 
       {/* 2. Shop by Category (10 Categories) */}
       <CategoryGrid />

@@ -26,37 +26,40 @@ async function setupMaterials() {
       name TEXT NOT NULL,
       spec TEXT DEFAULT '',
       description TEXT DEFAULT '',
+      image TEXT DEFAULT '',
       status VARCHAR(32) DEFAULT 'Active',
       show_in_hero BOOLEAN DEFAULT true,
       created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
     );
   `;
+  await sql`ALTER TABLE wood_materials ADD COLUMN IF NOT EXISTS image TEXT DEFAULT '';`;
   console.log('✓ wood_materials table created/verified in Neon Postgres');
 
   const countRes = await sql`SELECT COUNT(*)::int as count FROM wood_materials`;
   console.log(`Current wood_materials in Neon: ${countRes[0].count}`);
 
-  if (countRes[0].count === 0) {
-    console.log('Seeding default timber materials into Neon...');
-    const { DEFAULT_MATERIALS } = await import('../src/data/materials.js');
-
-    for (const m of DEFAULT_MATERIALS) {
-      await sql`
-        INSERT INTO wood_materials (
-          id, category, name, spec, description, status, show_in_hero
-        ) VALUES (
-          ${m.id},
-          ${m.category},
-          ${m.name},
-          ${m.spec || ''},
-          ${m.description || ''},
-          ${m.status || 'Active'},
-          ${m.showInHero !== false}
-        ) ON CONFLICT (id) DO NOTHING;
-      `;
-    }
-    console.log(`✓ Seeded ${DEFAULT_MATERIALS.length} default materials to Neon Postgres!`);
+  const { DEFAULT_MATERIALS } = await import('../src/data/materials.js');
+  for (let i = 0; i < DEFAULT_MATERIALS.length; i++) {
+    const m = DEFAULT_MATERIALS[i];
+    const createdAt = new Date(Date.now() - (DEFAULT_MATERIALS.length - i) * 60 * 60 * 1000);
+    await sql`
+      INSERT INTO wood_materials (
+        id, category, name, spec, description, image, status, show_in_hero, created_at
+      ) VALUES (
+        ${m.id},
+        ${m.category},
+        ${m.name},
+        ${m.spec || ''},
+        ${m.description || ''},
+        ${m.image || ''},
+        ${m.status || 'Active'},
+        ${m.showInHero !== false},
+        ${createdAt}
+      ) ON CONFLICT (id) DO UPDATE SET
+        image = COALESCE(NULLIF(wood_materials.image, ''), EXCLUDED.image);
+    `;
   }
+  console.log('✓ Verified default materials in Neon Postgres!');
 
   const rows = await sql`SELECT id, category, name, status, show_in_hero FROM wood_materials ORDER BY created_at ASC`;
   console.log('Wood materials in Neon:', rows);
